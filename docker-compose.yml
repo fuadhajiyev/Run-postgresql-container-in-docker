@@ -1,0 +1,24 @@
+services:
+  db:
+    image: postgres:15
+    container_name: postgres_db
+    environment:
+      POSTGRES_DB: card_db
+      POSTGRES_USER: fuad
+      POSTGRES_PASSWORD: 123456
+    ports:
+      - "5432:5432"
+
+  app:
+    build: .
+    container_name: spring_app
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db
+    environment:
+      # Diqqət: Burada 'db' yazırıq, çünki Docker daxilində baza servisin adı 'db'-dir
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/card_db
+      SPRING_DATASOURCE_USERNAME: fuad
+      SPRING_DATASOURCE_PASSWORD: 123456
+      SPRING_SQL_INIT_MODE: always
